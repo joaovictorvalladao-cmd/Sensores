@@ -2,12 +2,17 @@ name: Atualizar Sensores
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
+
+concurrency:
+  group: atualizar-sensores
+  cancel-in-progress: true
 
 jobs:
   coletar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -16,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python consolidar_tig.py
+      - run: python Consolidar_Sensores.py
         env:
           DYNAMOX_API_KEY: ${{ 'dyp_k7t2wrorbFvFRrC_ji4oLKS7yUIYL_evclxaCC-OKDxumWhHsQtUmPDAI43tr-N2' }}
       - run: |
