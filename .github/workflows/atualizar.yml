@@ -23,7 +23,7 @@ jobs:
       - run: pip install requests
       - run: python Consolidar_Sensores.py
         env:
-          DYNAMOX_API_KEY: ${{ 'dyp_k7t2wrorbFvFRrC_ji4oLKS7yUIYL_evclxaCC-OKDxumWhHsQtUmPDAI43tr-N2' }}
+          DYNAMOX_API_KEY: ${{ secrets.DYNAMOX_API_KEY  }}
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
